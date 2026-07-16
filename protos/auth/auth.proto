@@ -1,0 +1,32 @@
+
+syntax="proto3";
+
+package auth;
+
+option go_package = "tuzov.sso.v1;ssov1";
+
+service Auth {
+  rpc Registr(RegistrRequest) returns(RegistrResponse);
+  rpc Login(LoginRequest) returns(LoginResponse);
+}
+
+message RegistrRequest {
+  string email = 1;
+  string login = 2;
+  string password = 3;
+  string username = 4;
+}
+
+message RegistrResponse {
+  int32 user_id = 1;
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+  string app_id = 3;
+}
+
+message LoginResponse {
+  string token = 1;
+}
